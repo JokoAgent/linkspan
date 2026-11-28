@@ -17,7 +17,7 @@ export function createTailcatApi(load: () => Promise<TailcatRuntime>) {
     async createTailcatIdentity() {
       const runtime = await load();
       try { return await runtime.generateIdentity(); }
-      finally { runtime.dispose?.(); }
+      finally { await runtime.dispose?.(); }
     },
     async connectTailcat(options: TailcatConnectOptions) {
       validateTailcatOptions(options);
@@ -53,9 +53,15 @@ export function createTailcatApi(load: () => Promise<TailcatRuntime>) {
         const runtime:TailcatRuntime = await scope.wait(load().then(value=>{if(scope.signal.aborted)value.dispose?.();return value;}));
         owner=runtime;
         const listener = await scope.wait(runtime.listen({...options,deadline:Math.min(options.deadline??Infinity,Date.now()+30000)}));
-        let closing:Promise<void>|undefined;
-        const ownerAbort=()=>{void close().catch(()=>{});};
-        const close=()=>closing??=(async()=>{options.signal?.removeEventListener("abort",ownerAbort);try{await listener.close();}finally{runtime.dispose?.();}})();
+        let closing: Promise<void> | undefined;
+        const ownerAbort = () => { void close().catch(() => {}); };
+        const close = (): Promise<void> => {
+          options.signal?.removeEventListener("abort", ownerAbort);
+          return closing ??= listener.close().then(() => runtime.dispose?.()).catch(error => {
+            closing = undefined;
+            throw error;
+          });
+        };
         options.signal?.addEventListener("abort",ownerAbort,{once:true});scope.check();
         return {
           address: listener.address, endpointId: listener.endpointId, port: listener.port,

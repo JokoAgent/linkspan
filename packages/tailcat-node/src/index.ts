@@ -25,6 +25,7 @@ export async function createTailcatRuntime() {
   } catch (cause) { throw new LinkspanError("unavailable", "The fixed tailcat helper must be prepared and packaged for this target", { cause }); }
   const child = spawn(filename, [], { windowsHide: true, stdio: ["pipe", "pipe", "pipe"], env: { ...(process.env["SystemRoot"] === undefined ? {} : { SystemRoot: process.env["SystemRoot"] }), ...(process.env["WINDIR"] === undefined ? {} : { WINDIR: process.env["WINDIR"] }) } });
   const lines = createInterface({ input: child.stdout, crlfDelay: Infinity });
+  const exited = new Promise<void>(resolve => child.once("close", () => resolve()));
   const pending = new Map<number, { resolve(value: unknown): void; reject(error: unknown): void }>();
   let id = 0;
   let failed = false;
@@ -51,7 +52,11 @@ export async function createTailcatRuntime() {
     } catch { fail(); }
   });
   async function request(method: string, args: Record<string, unknown>, options: OperationOptions = {}) {
-    if (failed) throw new LinkspanError("closed", "The managed tailcat binding is closed");
+    if (failed) {
+      // A listener owned by this child is retired once the OS confirms its exit.
+      if (method === "closeListener") return await exited;
+      throw new LinkspanError("closed", "The managed tailcat binding is closed");
+    }
     if (pending.size >= 256) throw new LinkspanError("resource_exhausted", "The managed binding operation limit was reached");
     const scope = createOperationScope(options);
     const requestId = ++id;
@@ -78,5 +83,5 @@ export async function createTailcatRuntime() {
     finally { scope.signal.removeEventListener("abort", cancel); scope.dispose(); }
   }
   const runtime = createTailcatRuntimeFromRpc(request);
-  return { ...runtime, dispose() { child.stdin.end(); fail(); } };
+  return { ...runtime, dispose() { if (!failed) { child.stdin.end(); fail(); } return exited; } };
 }

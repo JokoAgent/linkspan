@@ -46,7 +46,17 @@ type Params struct {
     CancelID uint64 `json:"cancelId"`
 }
 type stream struct { conn net.Conn; release func() error; readMu sync.Mutex; writeMu sync.Mutex }
-type listener struct { ln net.Listener; server *tailcat.Server; acceptMu sync.Mutex }
+type listener struct { ln net.Listener; server *tailcat.Server; acceptMu sync.Mutex; closeMu sync.Mutex; closed bool }
+
+func (l *listener) close() error {
+    l.closeMu.Lock()
+    defer l.closeMu.Unlock()
+    if l.closed { return nil }
+    // Server.Close also closes the server's TCP listener and unblocks Accept.
+    if err := l.server.Close(); err != nil { return err }
+    l.closed = true
+    return nil
+}
 type clientLease struct {client *tailcat.Client;references int;closed bool;privateKey string;address string}
 type Engine struct {
     mu sync.Mutex
@@ -90,7 +100,7 @@ func (e *Engine) Close() {
     e.mu.Unlock()
     for _, cancel := range pending { cancel() }
     for _, s := range streams { s.conn.Close(); if s.release != nil { s.release() } }
-    for _, ln := range listeners { ln.ln.Close(); ln.server.Close() }
+    for _, ln := range listeners { ln.close() }
     for _,client:=range clients{client.client.Close()}
 }
 func (e *Engine) Handle(r Request) Reply {
@@ -160,8 +170,11 @@ func (e *Engine) call(r Request) (any, error) {
         handle,err := e.addStream(&stream{conn:conn}); if err != nil { return nil,err }
         return map[string]any{"handle":handle,"remoteEndpointId":remote},nil
     case "closeListener":
-        e.mu.Lock(); ln := e.listeners[p.Handle]; delete(e.listeners,p.Handle); e.mu.Unlock()
-        if ln != nil { ln.ln.Close(); ln.server.Close() }; return nil,nil
+        e.mu.Lock(); ln := e.listeners[p.Handle]; e.mu.Unlock()
+        if ln == nil { return nil,nil }
+        if err := ln.close(); err != nil { return nil,err }
+        e.mu.Lock(); delete(e.listeners,p.Handle); e.mu.Unlock()
+        return nil,nil
     case "read", "write", "close", "abort":
         e.mu.Lock(); s := e.streams[p.Handle]; if r.Method == "close" || r.Method == "abort" { delete(e.streams,p.Handle) }; e.mu.Unlock()
         if s == nil { if r.Method == "close" || r.Method == "abort" { return nil,nil }; return nil,errors.New("closed") }

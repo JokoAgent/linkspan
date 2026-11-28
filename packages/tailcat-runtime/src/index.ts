@@ -3,7 +3,7 @@ import type { OperationOptions } from "@jokoagent/linkspan-core";
 import type { PeerStream } from "@jokoagent/linkspan-core/stream";
 export interface TailcatIdentity { privateKey: string; publicKey: string; presharedKey: string }
 export interface TailcatRuntime {
-  dispose?(): void;
+  dispose?(): void | Promise<void>;
   generateIdentity(): Promise<TailcatIdentity>;
   connect(options: OperationOptions & {address:string;expectedEndpointId:string;port:number;clientKey?:string;derpMapUrl?:string}): Promise<PeerStream>;
   listen(options: OperationOptions & {port?:number;serverKey?:string;presharedKey?:string;allowedClients:readonly string[];allowPrivateAddressPairing?:boolean;derpMapUrl?:string;regionId?:number}): Promise<{address:string;endpointId:string;port:number;accept(options?:OperationOptions):Promise<PeerStream|null>;close():Promise<void>}>;
@@ -58,8 +58,18 @@ export function createTailcatRuntimeFromRpc(request: TailcatRpc): TailcatRuntime
       const result = await request("listen", { port: options.port ?? 0, ...(options.serverKey === undefined ? {} : { serverKey: options.serverKey }), ...(options.presharedKey === undefined ? {} : { presharedKey: options.presharedKey }), allowedClients: [...options.allowedClients], allowPrivateAddressPairing: options.allowPrivateAddressPairing === true, ...(options.derpMapUrl === undefined ? {} : { derpMapUrl: options.derpMapUrl }), ...(options.regionId === undefined ? {} : { regionId: options.regionId }) }, options) as { handle: string; address: string; endpointId: string; port: number };
       if (!result || typeof result.handle !== "string" || typeof result.address !== "string" || typeof result.endpointId !== "string" || !Number.isInteger(result.port)) throw new LinkspanError("protocol_error", "The tailcat binding returned an invalid listener");
       let ended = false;
-      const close = async () => { if (!ended) { ended = true; await request("closeListener", { handle: result.handle }); } };
-      options.signal?.addEventListener("abort", () => { void close().catch(() => {}); }, { once: true });
+      let closing: Promise<void> | undefined;
+      const onAbort = () => { void close().catch(() => {}); };
+      const close = (): Promise<void> => {
+        ended = true;
+        options.signal?.removeEventListener("abort", onAbort);
+        return closing ??= request("closeListener", { handle: result.handle }, { deadline: Date.now() + 10_000 }).then(() => {}, error => {
+          closing = undefined;
+          throw error;
+        });
+      };
+      options.signal?.addEventListener("abort", onAbort, { once: true });
+      if (options.signal?.aborted) onAbort();
       return {
         address: result.address, endpointId: result.endpointId, port: result.port,
         async accept(acceptOptions = {}) { if (ended) return null; return carrier(await request("accept", { handle: result.handle }, acceptOptions)); },
