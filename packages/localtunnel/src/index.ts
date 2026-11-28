@@ -15,13 +15,18 @@ export async function start(input: ConnectorConfig, options: ConnectorOptions): 
     const opened = new Promise<void>((resolve, reject) => {
       tunnel = sdk.default({ port: bridge.port, local_host: bridge.host, local_https: false, ...(config.host === undefined ? {} : { host: config.host }), ...(config.subdomain === undefined ? {} : { subdomain: config.subdomain }) }, error => error ? reject(error) : resolve());
     });
-    const closed = new Promise<void>((resolve, reject) => { tunnel.once("close", resolve); tunnel.on("error", () => reject(new Error("The public localtunnel carrier disconnected."))); });
+    const closeConfirmed = new Promise<void>(resolve => tunnel.once("close", resolve));
+    const disconnected = new Promise<never>((_, reject) => {
+      tunnel.on("error", () => reject(new Error("The public localtunnel carrier disconnected.")));
+    });
+    const closed = Promise.race([closeConfirmed, disconnected]);
     void closed.catch(() => {});
     const cancel = (): void => tunnel.close();
     signal.addEventListener("abort", cancel, { once: true });
-    void closed.finally(() => signal.removeEventListener("abort", cancel)).catch(() => {});
+    void closeConfirmed.then(() => signal.removeEventListener("abort", cancel));
     try { if (signal.aborted) cancel(); await opened; signal.throwIfAborted(); publicOrigin(tunnel.url); }
     catch (error) { tunnel.close(); throw error; }
-    return { publicOrigin: tunnel.url, resource: { provider: "localtunnel", requestId: options.requestId, id: tunnel.url, createdByHost: true }, closed, async close() { tunnel.close(); await closed; } };
+    return { publicOrigin: tunnel.url, resource: { provider: "localtunnel", requestId: options.requestId, id: tunnel.url, createdByHost: true }, closed,
+      async close() { tunnel.close(); await closeConfirmed; } };
   });
 }

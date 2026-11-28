@@ -3,12 +3,32 @@ import assert from 'node:assert/strict';
 import https from 'node:https';
 import net from 'node:net';
 import { start } from '../dist/index.js';
+import { reconcileConnectorResource } from '@jokoagent/linkspan-connector-runtime/runtime';
 import { caCert, budget, origin } from '../../connectors/test/fixtures/origin.mjs';
 
 function trustFixture(t) {
   const request = https.request;
   t.mock.method(https, 'request', function (options, callback) { return request.call(this, { ...options, ca: caCert, servername: 'carrier.test' }, callback); });
 }
+
+test('a refused data relay still acknowledges closure and retires the exact saved receipt', { timeout: 5000 }, async t => {
+  trustFixture(t);
+  const relay = net.createServer();
+  await new Promise(resolve => relay.listen(0, '127.0.0.1', resolve));
+  const port = relay.address().port;
+  await new Promise(resolve => relay.close(resolve));
+  const provider = await origin(t, (_request, res) => res.end(JSON.stringify({
+    id: 'original', url: 'https://assigned.example', ip: '127.0.0.1', port, max_conn_count: 1,
+  })));
+  const app = await origin(t), config = { provider: 'localtunnel', host: provider.options.localOrigin, budget };
+  const carrier = await start(config, app.options);
+  const receipt = structuredClone(carrier.resource);
+  assert.equal((await carrier.closed).reason, 'exited');
+  await carrier.close();
+  await carrier.close();
+  assert.deepEqual(await reconcileConnectorResource(config, receipt, { requestId: receipt.requestId }), { state: 'retired' });
+  await assert.rejects(reconcileConnectorResource(config, { ...receipt, createdByHost: false }, { requestId: receipt.requestId }), { code: 'invalid_argument' });
+});
 
 for (const phase of ['request', 'retry']) test(`localtunnel cancellation stops its real HTTPS bootstrap ${phase}`, { timeout: 5000 }, async t => {
   trustFixture(t);

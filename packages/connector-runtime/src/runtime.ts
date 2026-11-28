@@ -123,7 +123,10 @@ export interface StartedCarrier {
 }
 
 const liveCarriers = new Map<string, { readonly resource: ConnectorResource; readonly close: () => Promise<void> }>();
-const resourceKey = (resource: ConnectorResource): string => `${resource.provider}:${resource.requestId}:${resource.id}`;
+// A host can query its saved receipt just after the carrier finished closing itself.
+// Keep bounded evidence of acknowledged closures, without retaining native handles.
+const closedCarriers = new Map<string, ConnectorResource>();
+const resourceKey = (resource: ConnectorResource): string => JSON.stringify([resource.provider, resource.requestId, resource.id]);
 
 /** Never terminate a process from its PID. Same-process leases are closed using
  * their actual owner handle. After restart, transient remote listeners retire
@@ -134,10 +137,14 @@ export async function reconcileConnectorResource(config: ConnectorConfig, resour
   const scope = createOperationScope(options);
   try {
     scope.check();
-    const live = liveCarriers.get(resourceKey(resource));
-    if (live) {
-      if (live.resource.processId !== resource.processId || live.resource.executableSha256 !== resource.executableSha256) invalid("The saved connector process identity does not match the live owner.");
-      await scope.wait(live.close());
+    const key = resourceKey(resource);
+    const live = liveCarriers.get(key);
+    const owned = live?.resource ?? closedCarriers.get(key);
+    if (owned) {
+      if (owned.processId !== resource.processId || owned.executableSha256 !== resource.executableSha256
+        || owned.createdByHost !== resource.createdByHost || owned.providerResourceId !== resource.providerResourceId
+        || owned.providerResourceOwner !== resource.providerResourceOwner) invalid("The saved connector resource does not match its original owner.");
+      if (live) await scope.wait(live.close());
       return { state: "retired" };
     }
     if (resource.processId === undefined || !Number.isSafeInteger(resource.processId) || resource.processId < 1 || resource.processId === process.pid) return { state: "outcome_unknown" };
@@ -175,7 +182,14 @@ export async function startWithLifecycle(config: ConnectorConfig, options: Conne
       lease.dispose(); lease.signal.removeEventListener("abort", onAbort);
       await bridge.close();
       if (carrier) await boundedClose(() => carrier!.close());
-      if (carrier && liveCarriers.get(resourceKey(carrier.resource))?.close === close) liveCarriers.delete(resourceKey(carrier.resource));
+      if (carrier) {
+        const key = resourceKey(carrier.resource), live = liveCarriers.get(key);
+        if (live?.close === close) {
+          liveCarriers.delete(key);
+          closedCarriers.set(key, live.resource);
+          if (closedCarriers.size > 1024) closedCarriers.delete(closedCarriers.keys().next().value!);
+        }
+      }
     })();
     closePromise = pending;
     void pending.catch(() => { if (closePromise === pending) closePromise = undefined; });
@@ -198,7 +212,9 @@ export async function startWithLifecycle(config: ConnectorConfig, options: Conne
     const resource: ConnectorResource = Object.freeze({ ...carrier.resource, processId: carrier.resource.processId ?? process.pid });
     const receipt = options.onResource?.(resource) as unknown;
     if (receipt !== null && typeof receipt === "object" && "then" in receipt) { void Promise.resolve(receipt).catch(() => {}); throw new Error(); }
-    liveCarriers.set(resourceKey(resource), { resource, close });
+    const key = resourceKey(resource);
+    closedCarriers.delete(key);
+    liveCarriers.set(key, { resource, close });
     const closed = carrier.closed.then(async () => { const wasStopped = stopped; await close(); return { reason: wasStopped ? "stopped" as const : "exited" as const }; }, async () => { await close(); return { reason: "exited" as const, error: "The carrier disconnected." }; });
     void closed.catch(() => {});
     return Object.freeze({ kind: config.provider, requestId: options.requestId, publicOrigin: origin, resource, limits: CONNECTOR_LIMITS[config.provider], closed, close });
