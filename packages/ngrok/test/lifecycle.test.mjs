@@ -5,6 +5,22 @@ import { registerHooks } from 'node:module';
 import { setImmediate } from 'node:timers/promises';
 import { origin, budget } from '../../connectors/test/fixtures/origin.mjs';
 
+test('a native SDK load failure is definite before any provider receipt', async t => {
+  const hooks = registerHooks({ resolve(specifier, context, next) {
+    if (specifier === '@ngrok/ngrok') throw new Error('native module unavailable');
+    return next(specifier, context);
+  } });
+  t.after(() => hooks.deregister());
+  const { start, verifyNgrokRuntime } = await import('../dist/index.js?missing-native');
+  const app = await origin(t);
+  const expected = { code: 'unavailable', outcome: 'not_sent' };
+  let receipts = 0;
+  await assert.rejects(verifyNgrokRuntime(), expected);
+  await assert.rejects(start({ provider: 'ngrok', mode: 'http', authtoken: 'private', budget },
+    { ...app.options, onResource() { receipts++; } }), expected);
+  assert.equal(receipts, 0);
+});
+
 for (const phase of ['import', 'connect', 'listen']) test(`ngrok cancellation during ${phase} retires only its original SDK objects`, { timeout: 5000 }, async t => {
   const app = await origin(t), controller = new AbortController();
   const imported = Promise.withResolvers(), load = Promise.withResolvers(), connecting = Promise.withResolvers(), listening = Promise.withResolvers();

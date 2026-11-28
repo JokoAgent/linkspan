@@ -1,10 +1,25 @@
 import type { Connector, ConnectorConfig, ConnectorOptions, NgrokConfig } from "@jokoagent/linkspan-connector-runtime";
+import { LinkspanError } from "@jokoagent/linkspan-core";
 import { boundedText, invalid, publicOrigin, startWithLifecycle } from "@jokoagent/linkspan-connector-runtime/runtime";
 
 interface Listener { url(): string | null; id(): string; join(): Promise<void>; close(): Promise<void> }
 interface Builder { domain(domain: string): Builder; scheme(scheme: string): Builder; remoteAddr(address: string): Builder; metadata(value: string): Builder; listenAndForward(address: string): Promise<Listener> }
 interface Session { httpEndpoint(): Builder; tlsEndpoint(): Builder; tcpEndpoint(): Builder; close(): Promise<void> }
 interface SessionBuilder { authtoken(value: string): SessionBuilder; clientInfo(name: string, version: string): SessionBuilder; connect(): Promise<Session> }
+
+async function loadNgrokSdk(): Promise<{ SessionBuilder: new () => SessionBuilder }> {
+  const packageName = "@ngrok/ngrok";
+  try {
+    const sdk = await import(packageName);
+    if (typeof sdk.SessionBuilder !== "function") throw new Error("Missing native session builder");
+    return sdk as { SessionBuilder: new () => SessionBuilder };
+  } catch (cause) {
+    throw new LinkspanError("unavailable", "The ngrok native SDK is unavailable for this runtime.", { cause, outcome: "not_sent" });
+  }
+}
+
+/** Checks native loading without creating a provider session or reading credentials. */
+export async function verifyNgrokRuntime(): Promise<void> { await loadNgrokSdk(); }
 
 function ownedClose(resource: { close(): Promise<void> }): () => Promise<void> {
   let closing: Promise<void> | undefined;
@@ -30,8 +45,7 @@ export async function start(input: ConnectorConfig, options: ConnectorOptions): 
   if (config.publicOrigin !== undefined) publicOrigin(config.publicOrigin);
   return startWithLifecycle(config, options, config.mode === "http" ? "http" : "tls", async (bridge, signal) => {
     signal.throwIfAborted();
-    const packageName = "@ngrok/ngrok";
-    const sdk = await import(packageName) as { SessionBuilder: new () => SessionBuilder };
+    const sdk = await loadNgrokSdk();
     signal.throwIfAborted();
     let closeSession: (() => Promise<void>) | undefined, closeListener: (() => Promise<void>) | undefined;
     // A session can be retired while listener setup is still pending. Each late
