@@ -5,5 +5,5 @@
   "files": ["dist", "README.md"],
   "scripts": { "build": "tsc -p tsconfig.json", "test": "node --test test/*.test.mjs" },
   "engines": { "node": ">=24.16.0" },
-  "dependencies": { "@jokoagent/linkspan-core": "workspace:*", "@jokoagent/linkspan-connector-runtime": "workspace:*", "@pinggy/pinggy": "0.5.3", "ssh2": "1.17.0", "tar": "7.5.24" }
+  "dependencies": { "@jokoagent/linkspan-core": "workspace:*", "@jokoagent/linkspan-connector-runtime": "workspace:*", "@pinggy/pinggy": "0.5.4", "ssh2": "1.17.0", "tar": "7.5.24" }
 }

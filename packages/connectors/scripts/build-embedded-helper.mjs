@@ -7,7 +7,7 @@ import { promisify } from 'node:util';
 
 const run = promisify(execFile);
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const versions = { funnel: 'tailscale.com@v1.104.2', netbird: 'github.com/netbirdio/netbird@v0.81.4' };
+const versions = { funnel: 'tailscale.com@v1.104.7', netbird: 'github.com/netbirdio/netbird@v0.81.4' };
 const targets = new Set(['win32-x64','win32-arm64','linux-x64','linux-arm64','darwin-x64','darwin-arm64']);
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 
@@ -19,14 +19,15 @@ export async function buildEmbeddedHelper({ provider, directory, target = `${pro
     return buildPangolinHelper({ directory, target, goExecutable, signal });
   }
   if (!Object.hasOwn(versions, provider) || !isAbsolute(directory) || !targets.has(target)) throw new Error('Invalid embedded connector build selection.');
-  const { stdout: toolchain } = await run(goExecutable, ['version'], { windowsHide: true, signal });
-  if (!/^go version go1\.27\.3 /u.test(toolchain)) throw new Error('Embedded connectors require the pinned Go 1.27.3 toolchain.');
+  const goVersion = provider === 'funnel' ? 'go1.27.4' : 'go1.27.3';
   const source = join(root, 'helpers', provider);
   const output = join(directory, `${provider}-embedded-1`, target);
   await mkdir(output, { recursive: true });
   const [platform, arch] = target.split('-');
-  const environment = { ...process.env, GOTOOLCHAIN: 'local', GOENV: 'off', GOWORK: 'off', GOFLAGS: '', GOEXPERIMENT: '', GOFIPS140: 'off', GOAMD64: 'v1', GOARM64: 'v8.0', GOOS: platform === 'win32' ? 'windows' : platform,
+  const environment = { ...process.env, GOTOOLCHAIN: goVersion, GOENV: 'off', GOWORK: 'off', GOFLAGS: '', GOEXPERIMENT: '', GOFIPS140: 'off', GOAMD64: 'v1', GOARM64: 'v8.0', GOOS: platform === 'win32' ? 'windows' : platform,
     GOARCH: arch === 'x64' ? 'amd64' : arch, CGO_ENABLED: '0' };
+  const { stdout: toolchain } = await run(goExecutable, ['version'], { cwd: source, env: environment, windowsHide: true, signal });
+  if (!toolchain.startsWith(`go version ${goVersion} `)) throw new Error(`The ${provider} helper requires ${goVersion}.`);
   const executable = join(output, target.startsWith('win32-') ? `linkspan-${provider}.exe` : `linkspan-${provider}`);
   const arguments_ = ['build', '-mod=readonly', '-trimpath', '-buildvcs=false', '-ldflags=-s -w', '-o', executable, '.'];
   await run(goExecutable, arguments_, { cwd: source, env: environment, windowsHide: true, signal, maxBuffer: 8*1024*1024 });

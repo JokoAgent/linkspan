@@ -39,6 +39,19 @@ jobs:
         run: |
           node --input-type=module -e "import {resolve} from 'node:path'; import {prepareIrohRuntime} from './packages/iroh-node/scripts/prepare.mjs'; await prepareIrohRuntime({directory:resolve('.runtime/sdk/iroh')});"
           node --input-type=module -e "import {resolve} from 'node:path'; import {prepareTailcatRuntime} from './packages/tailcat-node/scripts/prepare.mjs'; await prepareTailcatRuntime({directory:resolve('.runtime/sdk/tailcat')});"
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import { createRequire } from 'node:module';
+          import { join, resolve } from 'node:path';
+          import { pathToFileURL } from 'node:url';
+          import { preparePinggySdk, verifyPinggySdk } from './packages/pinggy/dist/index.js';
+          const { sdkDirectory } = await preparePinggySdk({ directory: resolve('.runtime/sdk/pinggy') });
+          await verifyPinggySdk(sdkDirectory);
+          const native = createRequire(import.meta.url)(join(sdkDirectory, 'lib/addon.node'));
+          assert.equal(typeof native.createConfig, 'function');
+          const { pinggy } = await import(pathToFileURL(join(sdkDirectory, 'dist/index.js')).href);
+          assert.equal(typeof pinggy.createTunnel, 'function');
+          JS
       - uses: actions/setup-java@v4
         if: matrix.os == 'ubuntu-24.04'
         with:

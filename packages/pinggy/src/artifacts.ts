@@ -1,15 +1,15 @@
-export const PINGGY_SDK_VERSION = "0.5.3";
+export const PINGGY_SDK_VERSION = "0.5.4";
 export const PINGGY_NATIVE_ARTIFACTS = [
   {
-    "bytes": 10900071,
-    "url": "https://github.com/Pinggy-io/sdk-nodejs/releases/download/0.5.3/addon-v0.5.3-node-v137-darwin-arm64.tar.gz",
-    "sha256": "653d234d833af6e329738a18eeede2bb33c321086253afad97c586145c5c8cc1",
+    "bytes": 10911554,
+    "url": "https://github.com/Pinggy-io/sdk-nodejs/releases/download/0.5.4/addon-v0.5.4-node-v137-darwin-arm64.tar.gz",
+    "sha256": "bf8760dfa91c26deffd1498fc91553b9411eb1a903169c59ca14d211b8c36874",
     "abi": "137",
     "files": [
       {
         "path": "lib/addon.node",
         "bytes": 128984,
-        "sha256": "dee17bbe7972a80b3feea06e974c5bc301145d02dae18d2ab429961b844eb50d"
+        "sha256": "cd855ba9d7291fa695d97e8bd63be823b0e0dd7e8a04d9d6087ac72a931db475"
       },
       {
         "path": "lib/libcrypto.3.dylib",
@@ -23,8 +23,8 @@ export const PINGGY_NATIVE_ARTIFACTS = [
       },
       {
         "path": "lib/libpinggy.dylib",
-        "bytes": 3295344,
-        "sha256": "1eabd40b18fcc00d36c8fdafcb1e7a81f2c6a7b4e715859261b1b072e76b6d9c"
+        "bytes": 3335472,
+        "sha256": "b091aa62a87f3b356a69331821353034c7dac782f2e8b5684904d0d3ee02068c"
       },
       {
         "path": "lib/libssl.3.dylib",
@@ -40,15 +40,15 @@ export const PINGGY_NATIVE_ARTIFACTS = [
     "target": "darwin-arm64"
   },
   {
-    "bytes": 10902348,
-    "url": "https://github.com/Pinggy-io/sdk-nodejs/releases/download/0.5.3/addon-v0.5.3-node-v137-darwin-x64.tar.gz",
-    "sha256": "414f53ec18ffc7ecabd5416a4ffdfd5f999302d991b710ec72aca5947d1506ec",
+    "bytes": 10914066,
+    "url": "https://github.com/Pinggy-io/sdk-nodejs/releases/download/0.5.4/addon-v0.5.4-node-v137-darwin-x64.tar.gz",
+    "sha256": "960621424620bd440c905e26bf36ee0b213f2a1472405305556ca152cdeba90f",
     "abi": "137",
     "files": [
       {
         "path": "lib/addon.node",
         "bytes": 111496,
-        "sha256": "aaad0847386ffafcfe75ce2698df47790186b860e60be703fdf593a5a1459ac4"
+        "sha256": "397cdb0466adb7ee9a8440b34c69856f45735a0ea7cd9ce94c85af5bdc5b7a92"
       },
       {
         "path": "lib/libcrypto.3.dylib",
@@ -62,8 +62,8 @@ export const PINGGY_NATIVE_ARTIFACTS = [
       },
       {
         "path": "lib/libpinggy.dylib",
-        "bytes": 3295344,
-        "sha256": "1eabd40b18fcc00d36c8fdafcb1e7a81f2c6a7b4e715859261b1b072e76b6d9c"
+        "bytes": 3335472,
+        "sha256": "b091aa62a87f3b356a69331821353034c7dac782f2e8b5684904d0d3ee02068c"
       },
       {
         "path": "lib/libssl.3.dylib",
@@ -79,87 +79,87 @@ export const PINGGY_NATIVE_ARTIFACTS = [
     "target": "darwin-x64"
   },
   {
-    "bytes": 786268,
-    "url": "https://github.com/Pinggy-io/sdk-nodejs/releases/download/0.5.3/addon-v0.5.3-node-v137-linux-arm64.tar.gz",
-    "sha256": "ac9134b04ecb2e0b63c865ff172796a669909442460525deb24b512f8644cfa5",
+    "bytes": 792398,
+    "url": "https://github.com/Pinggy-io/sdk-nodejs/releases/download/0.5.4/addon-v0.5.4-node-v137-linux-arm64.tar.gz",
+    "sha256": "e5e358154e761bc999877a1e515f3eeec87bb08674bfffa1160b1c4eda4457d5",
     "abi": "137",
     "files": [
       {
         "path": "lib/addon.node",
         "bytes": 413920,
-        "sha256": "b90c9c50ed9cccf470dfa6283ad657fe73545f043791cf7a725c15b447de6282"
+        "sha256": "2885cf92c83dd6b72ccdbfe4b8072d6c8cead6c60e90b767550a9c0db3281062"
       },
       {
         "path": "lib/libpinggy.so",
-        "bytes": 2103976,
-        "sha256": "2bb3bf8ac895fb53b31343f0d99b5ca7da5388d2546f59b71b1fbc6eb322cf63"
+        "bytes": 2128216,
+        "sha256": "5360ccce2fb2ef464ad880fbe79a92095a8ab7d2c2256dca482fb4eb31c1e8d3"
       }
     ],
     "target": "linux-arm64"
   },
   {
-    "bytes": 826767,
-    "url": "https://github.com/Pinggy-io/sdk-nodejs/releases/download/0.5.3/addon-v0.5.3-node-v137-linux-x64.tar.gz",
-    "sha256": "5b1652179751234f128159b78a250551e4b4753ef3815fe7aa823a7cd77f0b99",
+    "bytes": 829822,
+    "url": "https://github.com/Pinggy-io/sdk-nodejs/releases/download/0.5.4/addon-v0.5.4-node-v137-linux-x64.tar.gz",
+    "sha256": "ea7ef24f351974606bb5f8f6c4ad573d52217940600d4a4915a86deb7880c8ba",
     "abi": "137",
     "files": [
       {
         "path": "lib/addon.node",
-        "bytes": 392440,
-        "sha256": "76d0f4bb825f794f5caefa1d9a0111b5b4fa6616e1726453a2d31e2836490e78"
+        "bytes": 379184,
+        "sha256": "7f94e78f7054d6dee4fd8cecf00a4842b6b2a99153bc16f90c85c97df7031ee7"
       },
       {
         "path": "lib/libpinggy.so",
-        "bytes": 2170120,
-        "sha256": "48d5fe4538954d3b741599b968af2d852db1e188d4f2bf7a79c8a03e6b400a16"
+        "bytes": 2194312,
+        "sha256": "a79f2c79b5ce6914e4b48740b3db603f63cd9a3ad26a04804b4e9801d8886a48"
       }
     ],
     "target": "linux-x64"
   },
   {
-    "bytes": 3014598,
-    "url": "https://github.com/Pinggy-io/sdk-nodejs/releases/download/0.5.3/addon-v0.5.3-node-v137-win32-arm64.tar.gz",
-    "sha256": "88fb067fee53b864328334553fb31b8853483ae43c4ff2b5ff047383397a6642",
+    "bytes": 3022429,
+    "url": "https://github.com/Pinggy-io/sdk-nodejs/releases/download/0.5.4/addon-v0.5.4-node-v137-win32-arm64.tar.gz",
+    "sha256": "0ba14e8f3bd0f9411608882dbf21326c2691a1f5141c7a3ec1bbb636ca4b6808",
     "abi": "137",
     "files": [
       {
         "path": "lib/addon.node",
         "bytes": 108544,
-        "sha256": "fe8f5b53a5a1292dc0892cacba4b6dcc956d0ac90ea54e40a5fb36469c8038ae"
+        "sha256": "c5d5da093f0ca9b9283e2dcbcfee19fb7faa0308d664cc2e6a089f9ce8f2372d"
       },
       {
         "path": "lib/pinggy.dll",
-        "bytes": 12960256,
-        "sha256": "e3aa1e1c7a36f335bd5b7886dfa46b700d30f5400fda03ad661c0a876b0a9c11"
+        "bytes": 13002240,
+        "sha256": "3e4ec6c1f315f06c56cbfde62d80b3fa33f654847c018a4a4ccc6894ced75a1f"
       },
       {
         "path": "lib/pinggy.lib",
         "bytes": 39780,
-        "sha256": "bf94f4453c5673cc265378984464d39cea36c3f901b5c8190d33b8c13fe71286"
+        "sha256": "a6e8925c3517654d5e0f58bdb67591d909defc4345e1a857636d475f1ec73d96"
       }
     ],
     "target": "win32-arm64"
   },
   {
-    "bytes": 3487285,
-    "url": "https://github.com/Pinggy-io/sdk-nodejs/releases/download/0.5.3/addon-v0.5.3-node-v137-win32-x64.tar.gz",
-    "sha256": "9d99203bd5e2285beda2969954d5d622b8bd5c85a1a98f52d7c92fa9a77a6533",
+    "bytes": 3493679,
+    "url": "https://github.com/Pinggy-io/sdk-nodejs/releases/download/0.5.4/addon-v0.5.4-node-v137-win32-x64.tar.gz",
+    "sha256": "fad4971682721473733f929be0003f37d4d12003b681903a87b62d7217516b5c",
     "abi": "137",
     "files": [
       {
         "path": "lib/addon.node",
         "bytes": 91136,
-        "sha256": "52313b7037bbf1e082c54ba56c7b2cb13eee6c35ddb0f7917dc91a002c790c33"
+        "sha256": "bcd9fc20703020ce09fb34be832ea7f6d520a04ea097a62529681cee1bc53490"
       },
       {
         "path": "lib/pinggy.dll",
-        "bytes": 11139072,
-        "sha256": "d09eccff878a53667129d577c8308d11273d348d49a746b4e3b40673c14df86b"
+        "bytes": 11166720,
+        "sha256": "62910e8b2b94d969cbe19eb1cc29f32742834b4f72e6c5fa5eee7506de5e8bd2"
       },
       {
         "path": "lib/pinggy.lib",
         "bytes": 39780,
-        "sha256": "758debde419d6917b8074d677bedb0f49634fd7617203fd9dbfcfe098fce95fc"
+        "sha256": "b35bd1d9d5b7a3740d636cd2d104130d0ab61ceee387a1363b9ad499803a538d"
       }
     ],
     "target": "win32-x64"
