@@ -84,7 +84,7 @@ availability, regional quotas, throughput, device behavior, or account access.
 | Pinggy TLS passthrough, explicit SSH runtime | Same, mode `tls` | Host-pin and exact endpoint validation | Same SSH trust plus matching host certificate; Electron may select this runtime explicitly |
 | Pinggy TCP / both TLSTCP endpoints, explicit SSH runtime | Same, modes `tcp` / `tlstcp` and explicit `tlstcpEndpoint` | Shared endpoint/bridge selection, trusted SSH pin and no automatic runtime fallback | Actual service access; TLSTCP requires an explicitly enabled existing Pro plan |
 | Pinggy public UDP mapping, SDK runtime | `src/datagram.ts`, `../pinggy/src/datagram.ts` | Selected SDK forwarding/endpoint fixtures, real bounded UDP bridge, original journal/cancellation/late-owner tests | Prepared ABI-compatible SDK and actual free temporary or reserved UDP allocation; SSH UDP is unavailable |
-| Dev Tunnels anonymous HTTP/WSS | `../dev-tunnels/src/index.ts`, SDKs 1.3.61 | Real typed SDK REST adapter tests: stable ID, anonymous AC, GET-only material recovery and exact cleanup | Publisher account, cluster, service anti-phishing/body/stream limits and real relay connection |
+| Dev Tunnels anonymous HTTP/WSS | `../dev-tunnels/src/index.ts`, SDKs 1.3.82 | Real typed SDK REST adapter tests: stable ID, anonymous AC, GET-only material recovery and exact cleanup | Publisher account, cluster, service anti-phishing/body/stream limits and real relay connection |
 | localtunnel HTTP/WSS | `../localtunnel/src/index.ts`, SDK 2.0.2 | Config rejection and shared origin/lifecycle tests | Public instance availability, anti-abuse page, assigned hostname and actual long streams |
 
 `CONNECTOR_LIMITS` exposes Beta/experimental/free/session/body-limit notes to

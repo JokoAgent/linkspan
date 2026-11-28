@@ -12,5 +12,5 @@
     "test": "node --test test/*.test.mjs"
   },
   "dependencies": { "@jokoagent/linkspan-core": "workspace:*" },
-  "devDependencies": { "@jokoagent/linkspan-noise": "workspace:*", "ws": "8.22.0" }
+  "devDependencies": { "@jokoagent/linkspan-noise": "workspace:*", "ws": "8.23.1" }
 }

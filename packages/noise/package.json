@@ -17,6 +17,6 @@
     "@libp2p/utils": "7.4.5",
     "uint8arraylist": "3.0.2",
     "esbuild": "0.28.2",
-    "ws": "8.22.0"
+    "ws": "8.23.1"
   }
 }

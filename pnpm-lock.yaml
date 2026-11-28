@@ -18,8 +18,8 @@ importers:
         specifier: 1.60.0
         version: 1.60.0
       tar:
-        specifier: 7.5.22
-        version: 7.5.22
+        specifier: 7.5.24
+        version: 7.5.24
       typescript:
         specifier: 5.9.3
         version: 5.9.3
@@ -30,8 +30,8 @@ importers:
         specifier: workspace:*
         version: link:../core
       tar:
-        specifier: 7.5.22
-        version: 7.5.22
+        specifier: 7.5.24
+        version: 7.5.24
 
   packages/connector-runtime:
     dependencies:
@@ -63,11 +63,11 @@ importers:
         specifier: workspace:*
         version: link:../ssh
       fflate:
-        specifier: 0.8.2
-        version: 0.8.2
+        specifier: 0.8.3
+        version: 0.8.3
       tar:
-        specifier: 7.5.22
-        version: 7.5.22
+        specifier: 7.5.24
+        version: 7.5.24
     devDependencies:
       '@jokoagent/linkspan-http':
         specifier: workspace:*
@@ -90,14 +90,14 @@ importers:
         specifier: workspace:*
         version: link:../core
       '@microsoft/dev-tunnels-connections':
-        specifier: 1.3.61
-        version: 1.3.61(@microsoft/dev-tunnels-ssh-tcp@3.12.42(supports-color@10.2.2))(@microsoft/dev-tunnels-ssh@3.12.42(supports-color@10.2.2))(supports-color@10.2.2)
+        specifier: 1.3.82
+        version: 1.3.82(@microsoft/dev-tunnels-ssh-tcp@3.12.42(supports-color@10.2.2))(@microsoft/dev-tunnels-ssh@3.12.42(supports-color@10.2.2))(supports-color@10.2.2)
       '@microsoft/dev-tunnels-contracts':
-        specifier: 1.3.61
-        version: 1.3.61(supports-color@10.2.2)
+        specifier: 1.3.82
+        version: 1.3.82(supports-color@10.2.2)
       '@microsoft/dev-tunnels-management':
-        specifier: 1.3.61
-        version: 1.3.61(supports-color@10.2.2)
+        specifier: 1.3.82
+        version: 1.3.82(supports-color@10.2.2)
 
   packages/http:
     dependencies:
@@ -109,8 +109,8 @@ importers:
         specifier: workspace:*
         version: link:../noise
       ws:
-        specifier: 8.22.0
-        version: 8.22.0(bufferutil@4.1.0)(utf-8-validate@5.0.10)
+        specifier: 8.23.1
+        version: 8.23.1(bufferutil@4.1.0)(utf-8-validate@5.0.10)
 
   packages/http-connect:
     dependencies:
@@ -224,8 +224,8 @@ importers:
         specifier: 3.0.2
         version: 3.0.2
       ws:
-        specifier: 8.22.0
-        version: 8.22.0(bufferutil@4.1.0)(utf-8-validate@5.0.10)
+        specifier: 8.23.1
+        version: 8.23.1(bufferutil@4.1.0)(utf-8-validate@5.0.10)
 
   packages/pinggy:
     dependencies:
@@ -242,8 +242,8 @@ importers:
         specifier: 1.17.0
         version: 1.17.0
       tar:
-        specifier: 7.5.22
-        version: 7.5.22
+        specifier: 7.5.24
+        version: 7.5.24
 
   packages/ssh:
     dependencies:
@@ -543,17 +543,17 @@ packages:
     engines: {node: '>=18'}
     hasBin: true
 
-  '@microsoft/dev-tunnels-connections@1.3.61':
-    resolution: {integrity: sha512-Y1/K9IciafblRMS+XDY8uXoA/12bAxF/40Fiw2hd4QF1fi0Jlze4s0UARP/bHppJ4cqD5tqiV97StRJ+xnGvjw==}
+  '@microsoft/dev-tunnels-connections@1.3.82':
+    resolution: {integrity: sha512-T57nmh7N41+VLrxSPmt5IRb89xb86cV56h45gSYVsNSaU0xgxGDl9KGbYOofgaXTmccBH4YReeI5yz1TnBx+fA==}
     peerDependencies:
       '@microsoft/dev-tunnels-ssh': ^3.12.42
       '@microsoft/dev-tunnels-ssh-tcp': ^3.12.42
 
-  '@microsoft/dev-tunnels-contracts@1.3.61':
-    resolution: {integrity: sha512-WAqWIl9TG9jrZQnWdPsWHoG8m4C/E4xkDqiiRPilvdr+W0oNVZwnxteio0KDcysPSFOk/Iyu0KpMakUkvFdeDA==}
+  '@microsoft/dev-tunnels-contracts@1.3.82':
+    resolution: {integrity: sha512-dOm9o9p6x35/4WxqziMsqXnxPat47jKTPMTqwarjOQ60aicKkzg5DFoVO9le/kcnkXD4jG4Xu4RfYGOrPLZtUw==}
 
-  '@microsoft/dev-tunnels-management@1.3.61':
-    resolution: {integrity: sha512-Yy3f1SBxsUo4fnTiUIFEmvKoWqP4a8Wqbnvr5oec/R+KdZdINQJHVWEUIYoWg0NHbX074om16O3iamldWnBV4g==}
+  '@microsoft/dev-tunnels-management@1.3.82':
+    resolution: {integrity: sha512-Wsu/ifYbhY7oAHSlSiysbnTwFk2Diz832nD1jrF8m5iN/BjSqGa8lb8P01NXjyAk0Gr99S3c3E4Qzfn3SIEbeA==}
 
   '@microsoft/dev-tunnels-ssh-tcp@3.12.42':
     resolution: {integrity: sha512-1/zFD8TAlZq6wRQ2NXLDcK5mLVIke3KSfluwVh3drTmLBH7p7dCrUIoWSWIgwlWiib9iugFXvz864n44LQboRw==}
@@ -979,8 +979,8 @@ packages:
       picomatch:
         optional: true
 
-  fflate@0.8.2:
-    resolution: {integrity: sha512-cPJU47OaAoCbg0pBvzsgpTPhmhqI5eJjh/JIu8tPj5q+T7iLvW/JAYUqmE7KOB4R1ZyEhzBaIQpQpardBF5z8A==}
+  fflate@0.8.3:
+    resolution: {integrity: sha512-tbZNuJrLwGUp3zshBtdy4W+ORxZuIh8a5ilyIEQDC5rY1f3U20JMry0Ll3WBzU58EZKsEuJFXhb5gwv8CsPvgA==}
 
   follow-redirects@1.16.1:
     resolution: {integrity: sha512-FNvFGzoMLWmE6Yj9spb/zjd7yiNCHiAW9/Tg9CXrQ8wuu32HtlJOwWO11OJafl5FfY3DxTdQ0vj42zU1kvv5jg==}
@@ -1280,8 +1280,8 @@ packages:
     resolution: {integrity: sha512-SS+jx45GF1QjgEXQx4NJZV9ImqmO2NPz5FNsIHrsDjh2YsHnawpan7SNQ1o8NuhrbHZy9AZhIoCUiCeaW/C80g==}
     engines: {node: '>=18'}
 
-  tar@7.5.22:
-    resolution: {integrity: sha512-MFO/QzvtAOmJbkhOaCTvbGcFN9L9b+JunIsDwaKljSOdcLMea3NJ1k9Usz/rjdfSXTq4dfzfeS7W4p4YOAAHeA==}
+  tar@7.5.24:
+    resolution: {integrity: sha512-to/OxuCk5DeVONcjjODT7aeoRq5NIPPlfPc0tNML+wLlnf6u5BcJz97Uukv3pT3jzorkFhUevylkAiBr+ZmV2w==}
     engines: {node: '>=18'}
 
   thunky@1.1.0:
@@ -1348,11 +1348,6 @@ packages:
   utf8-codec@1.0.0:
     resolution: {integrity: sha512-S/QSLezp3qvG4ld5PUfXiH7mCFxLKjSVZRFkB3DOjgwHuJPFDkInAXc/anf7BAbHt/D38ozDzL+QMZ6/7gsI6w==}
 
-  uuid@3.4.0:
-    resolution: {integrity: sha512-HjSDRw6gZE5JMggctHBcjVak08+KEVhSIiDzFnT9S9aegmp85S/bReBVTb4QTFaRNptJ9kuYaNhnbNEOkbKb/A==}
-    deprecated: uuid@10 and below is no longer supported.  For ESM codebases, update to uuid@latest.  For CommonJS codebases, use uuid@11 (but be aware this version will likely be deprecated in 2028).
-    hasBin: true
-
   vscode-jsonrpc@4.0.0:
     resolution: {integrity: sha512-perEnXQdQOJMTDFNv+UF3h1Y0z4iSiaN9jIlb0OqIYgosPCZGYh/MCUlkFtV2668PL69lRDO32hmvL2yiidUYg==}
     engines: {node: '>=8.0.0 || >=10.0.0'}
@@ -1387,8 +1382,8 @@ packages:
     resolution: {integrity: sha512-YVGIj2kamLSTxw6NsZjoBxfSwsn0ycdesmc4p+Q21c5zPuZ1pl+NfxVdxPtdHvmNVOQ6XSYG4AUtyt/Fi7D16Q==}
     engines: {node: '>=10'}
 
-  ws@8.22.0:
-    resolution: {integrity: sha512-Ydggc987+RO0AnWtZ/7Wq9FtNvcrL1b/RO0ud9mWjUPgDrsAAwQSF51sm2hm1XofbU/4jkpGEsLFsZZxU+1DOg==}
+  ws@8.23.1:
+    resolution: {integrity: sha512-1rzWDSN0NOi3tpwgHsQExjWRoKUGtjCkJ2gZRaaRtzhYLboMytOI9pj9PU7yCgY37auqdd4OyLofZDbkeuZmPA==}
     engines: {node: '>=10.0.0'}
     peerDependencies:
       bufferutil: ^4.0.1
@@ -1614,28 +1609,27 @@ snapshots:
       node-fetch: 2.7.0
       nopt: 8.1.0
       semver: 7.8.5
-      tar: 7.5.22
+      tar: 7.5.24
     transitivePeerDependencies:
       - encoding
       - supports-color
 
-  '@microsoft/dev-tunnels-connections@1.3.61(@microsoft/dev-tunnels-ssh-tcp@3.12.42(supports-color@10.2.2))(@microsoft/dev-tunnels-ssh@3.12.42(supports-color@10.2.2))(supports-color@10.2.2)':
+  '@microsoft/dev-tunnels-connections@1.3.82(@microsoft/dev-tunnels-ssh-tcp@3.12.42(supports-color@10.2.2))(@microsoft/dev-tunnels-ssh@3.12.42(supports-color@10.2.2))(supports-color@10.2.2)':
     dependencies:
-      '@microsoft/dev-tunnels-contracts': 1.3.61(supports-color@10.2.2)
-      '@microsoft/dev-tunnels-management': 1.3.61(supports-color@10.2.2)
+      '@microsoft/dev-tunnels-contracts': 1.3.82(supports-color@10.2.2)
+      '@microsoft/dev-tunnels-management': 1.3.82(supports-color@10.2.2)
       '@microsoft/dev-tunnels-ssh': 3.12.42(supports-color@10.2.2)
       '@microsoft/dev-tunnels-ssh-tcp': 3.12.42(supports-color@10.2.2)
       await-semaphore: 0.1.3
       buffer: 5.7.1
       debug: 4.4.3(supports-color@10.2.2)
       es5-ext: 0.10.64
-      uuid: 3.4.0
       vscode-jsonrpc: 4.0.0
       websocket: 1.0.35(supports-color@10.2.2)
     transitivePeerDependencies:
       - supports-color
 
-  '@microsoft/dev-tunnels-contracts@1.3.61(supports-color@10.2.2)':
+  '@microsoft/dev-tunnels-contracts@1.3.82(supports-color@10.2.2)':
     dependencies:
       buffer: 5.7.1
       debug: 4.4.3(supports-color@10.2.2)
@@ -1643,9 +1637,9 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@microsoft/dev-tunnels-management@1.3.61(supports-color@10.2.2)':
+  '@microsoft/dev-tunnels-management@1.3.82(supports-color@10.2.2)':
     dependencies:
-      '@microsoft/dev-tunnels-contracts': 1.3.61(supports-color@10.2.2)
+      '@microsoft/dev-tunnels-contracts': 1.3.82(supports-color@10.2.2)
       axios: 1.20.0(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2)
       buffer: 5.7.1
       debug: 4.4.3(supports-color@10.2.2)
@@ -2130,7 +2124,7 @@ snapshots:
     optionalDependencies:
       picomatch: 4.0.7
 
-  fflate@0.8.2: {}
+  fflate@0.8.3: {}
 
   follow-redirects@1.16.1(debug@4.3.2(supports-color@10.2.2)):
     optionalDependencies:
@@ -2330,7 +2324,7 @@ snapshots:
       nopt: 9.0.0
       proc-log: 6.1.0
       semver: 7.8.5
-      tar: 7.5.22
+      tar: 7.5.24
       tinyglobby: 0.2.17
       undici: 6.29.1
       which: 6.0.1
@@ -2420,7 +2414,7 @@ snapshots:
 
   supports-color@10.2.2: {}
 
-  tar@7.5.22:
+  tar@7.5.24:
     dependencies:
       '@isaacs/fs-minipass': 4.0.1
       chownr: 3.0.0
@@ -2482,8 +2476,6 @@ snapshots:
 
   utf8-codec@1.0.0: {}
 
-  uuid@3.4.0: {}
-
   vscode-jsonrpc@4.0.0: {}
 
   weald@1.1.3:
@@ -2536,7 +2528,7 @@ snapshots:
       string-width: 4.2.3
       strip-ansi: 6.0.1
 
-  ws@8.22.0(bufferutil@4.1.0)(utf-8-validate@5.0.10):
+  ws@8.23.1(bufferutil@4.1.0)(utf-8-validate@5.0.10):
     optionalDependencies:
       bufferutil: 4.1.0
       utf-8-validate: 5.0.10

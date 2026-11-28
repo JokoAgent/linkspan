@@ -1,6 +1,6 @@
 # Anonymous Dev Tunnels adapter
 
-Uses fixed Microsoft connections/management/contracts SDKs 1.3.61. The optional
+Uses fixed Microsoft connections/management/contracts SDKs 1.3.82. The optional
 package contains the anonymous HTTP/WSS carrier and typed create/find/delete
 resource operations. SDK HTTP is restricted to service HTTPS endpoints with
 bounded responses/timeouts, redirects disabled and diagnostic/event reporting
