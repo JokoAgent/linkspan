@@ -9,7 +9,7 @@ rust-version = "1.99"
 crate-type = ["cdylib"]
 
 [dependencies]
-iroh = { version = "=1.4.1", default-features = false, features = ["tls-ring"] }
+iroh = { version = "=1.4.2", default-features = false, features = ["tls-ring"] }
 iroh-services = { version = "=1.0.0", default-features = false }
 iroh-tickets = "=1.0.0"
 rcan = "=0.4.1"

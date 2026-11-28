@@ -34,7 +34,7 @@ export async function prepareIrohWasm({ directory = fileURLToPath(new URL("../di
   const dependencies = await collectRustNotices({cargoExecutable,manifest:join(source,"Cargo.toml"),rootPackage:"linkspan_iroh",directory:destination,filterPlatform:"wasm32-unknown-unknown",signal});
   const bytes = await readFile(join(destination,"linkspan_iroh_bg.wasm"));
   for(const[name,expected]of Object.entries(sources))if(createHash("sha256").update(await readFile(join(source,name))).digest("hex")!==expected)throw new Error("The Rust source changed while its artifact was being prepared.");
-  const receipt = { coreVersion:"1.4.1",wasmBindgen:"0.2.112",target:"browser-wasm",bytes:bytes.length,sha256:createHash("sha256").update(bytes).digest("hex"),cargoLockSha256:sources["Cargo.lock"],sources,toolInputs,dependencyCount:dependencies.length };
+  const receipt = { coreVersion:"1.4.2",wasmBindgen:"0.2.112",target:"browser-wasm",bytes:bytes.length,sha256:createHash("sha256").update(bytes).digest("hex"),cargoLockSha256:sources["Cargo.lock"],sources,toolInputs,dependencyCount:dependencies.length };
   await writeFile(join(destination,"iroh-wasm.json"),`${JSON.stringify(receipt,null,2)}\n`); return receipt;
 }
 if (process.argv[1] && resolve(process.argv[1])===fileURLToPath(import.meta.url)) console.log(JSON.stringify(await prepareIrohWasm()));

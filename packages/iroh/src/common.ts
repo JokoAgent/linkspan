@@ -3,7 +3,7 @@ import type { OperationOptions } from "@jokoagent/linkspan-core";
 import { acceptStream, connectStream } from "@jokoagent/linkspan-noise";
 import type { IrohConnectOptions, IrohListenOptions, IrohListener, IrohRuntime } from "./types.js";
 
-export const IROH_LIMITS = Object.freeze({ experimental: false, browserRelayOnly: true, macosIntelNodeRequiresSourceBuild: true, publicRelayHasSla: false, automaticPaidUpgrade: false, maxRelayLeaseSeconds:86400, nodeUpstreamVersion: "1.2.0", wasmUpstreamVersion: "1.4.1",servicesUpstreamVersion:"1.0.0" });
+export const IROH_LIMITS = Object.freeze({ experimental: false, browserRelayOnly: true, macosIntelNodeRequiresSourceBuild: true, publicRelayHasSla: false, automaticPaidUpgrade: false, maxRelayLeaseSeconds:86400, nodeUpstreamVersion: "1.2.0", wasmUpstreamVersion: "1.4.2",servicesUpstreamVersion:"1.0.0" });
 export function validateIrohOptions(options: IrohConnectOptions) {
   if (!/^ed25519:[0-9a-f]{64}$/u.test(options.expectedPublicKey) || !/^[0-9a-f]{64}$/u.test(options.expectedEndpointId)
     || typeof options.ticket !== "string" || options.ticket.length < 16 || options.ticket.length > 8192) {

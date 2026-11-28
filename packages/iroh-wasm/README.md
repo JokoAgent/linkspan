@@ -1,6 +1,6 @@
 # iroh WASM runtime
 
-This separately selected browser runtime binds fixed iroh core 1.4.1 through
+This separately selected browser runtime binds fixed iroh core 1.4.2 through
 wasm-bindgen 0.2.112. Its build script prepares `dist/runtime/linkspan_iroh.js`
 and `linkspan_iroh_bg.wasm`. Only load this module when the user selects iroh.
 Browser transport is relay-only, with the same authenticated endpoint identity
